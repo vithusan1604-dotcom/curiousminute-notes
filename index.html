@@ -1,0 +1,186 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="description" content="Free A/L short notes from The Curious Minute: Physics, Chemistry, Biology and Combined Maths in English and Tamil.">
+<title>Curious Minute A/L Notes</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Kalam:wght@700&family=Inter:wght@400;600;700&family=Mukta+Malar:wght@500;700&display=swap">
+<style>
+/* Layout: notebook-style library — header, language + subject chips, lesson cards; lesson view stacks note pages full width */
+:root{
+  --bg:#f6f8fc; --card:#ffffff; --fg:#1d2a44; --muted:#5b6782; --line:#d9e1ee;
+  --accent:#c2410c; --accent-soft:#fff1e6; --chip:#e8eef8; --chip-on:#1d2a44; --chip-on-fg:#ffffff;
+  --display:'Kalam','Comic Sans MS',cursive; --body:'Inter','Mukta Malar',system-ui,sans-serif; --ta:'Mukta Malar','Inter',system-ui,sans-serif;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1524; --card:#18213a; --fg:#e7ecf7; --muted:#a3aec7; --line:#2b3655;
+  --accent:#ff8a4c; --accent-soft:#2a1d17; --chip:#222c48; --chip-on:#e7ecf7; --chip-on-fg:#0f1524; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1524; --card:#18213a; --fg:#e7ecf7; --muted:#a3aec7; --line:#2b3655;
+  --accent:#ff8a4c; --accent-soft:#2a1d17; --chip:#222c48; --chip-on:#e7ecf7; --chip-on-fg:#0f1524; color-scheme:dark}
+body{background:var(--bg);color:var(--fg);font-family:var(--body);font-size:16px;line-height:1.45}
+.wrap{max-width:880px;margin:0 auto;padding-block:20px 48px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:grid;gap:18px}
+header{display:grid;gap:6px}
+.brand{font-family:var(--display);font-size:clamp(28px,6vw,40px);line-height:1.05;color:var(--accent);margin:0;text-wrap:balance}
+.sub{color:var(--muted);margin:0;max-width:60ch}
+.sub .ta{font-family:var(--ta)}
+.bar{display:flex;flex-wrap:wrap;gap:8px}
+.chip{border:0;background:var(--chip);color:var(--fg);padding:8px 14px;border-radius:999px;font:600 14px var(--body);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--chip-on);color:var(--chip-on-fg)}
+.chip:focus-visible,.card:focus-visible,.btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.card{display:grid;grid-template-columns:auto 1fr;gap:12px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px;color:var(--fg);cursor:pointer;font:inherit;min-width:0}
+.card img{width:64px;height:90px;object-fit:cover;object-position:top;border-radius:4px;border:1px solid var(--line);background:#fff}
+.card .code{font:700 12px var(--body);letter-spacing:.06em;color:var(--accent)}
+.card .t{font-weight:600;min-width:0}
+.card .s{font-size:13px;color:var(--muted)}
+.lang-ta .card .t{font-family:var(--ta)}
+h2.subj{font:700 22px var(--display);color:var(--fg);margin:14px 0 0;border-bottom:2px solid var(--line);padding-bottom:4px}
+.unit{display:grid;gap:8px;margin-top:10px}
+.uhead{margin:0;font-weight:700;font-size:15px}
+.ucode{color:var(--accent);letter-spacing:.04em}
+.lang-ta .uname{font-family:var(--ta)}
+.unit.soon .uhead{color:var(--muted);font-weight:600}
+.badge{font:600 11px var(--body);background:var(--chip);color:var(--muted);padding:2px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.viewer{display:grid;gap:12px}
+[hidden]{display:none!important}
+.vhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;justify-content:space-between}
+.vtitle{font-weight:700;font-size:18px;margin:0;min-width:0}
+.lang-ta .vtitle{font-family:var(--ta)}
+.btn{border:1px solid var(--line);background:var(--card);color:var(--fg);padding:8px 14px;border-radius:10px;font:600 14px var(--body);cursor:pointer}
+.pages{display:grid;gap:12px}
+.dl{justify-self:start;display:inline-block;background:#c2410c;color:#fff;font:700 16px var(--body);padding:12px 20px;border-radius:999px;text-decoration:none}
+.dl:hover{filter:brightness(1.1)}
+.pages img{width:100%;height:auto;border-radius:6px;border:1px solid var(--line);background:#fff;box-shadow:0 1px 3px rgba(0,0,0,.08)}
+.tip{background:var(--accent-soft);border-radius:10px;padding:10px 14px;font-size:14px;color:var(--fg)}
+.nav{display:flex;gap:8px;justify-content:space-between;flex-wrap:wrap}
+footer{color:var(--muted);font-size:13px}
+.sub-btn{justify-self:start;background:#cc0000;color:#ffffff;text-decoration:none;font:700 15px var(--body);padding:10px 16px;border-radius:999px}
+.sub-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-2px)}}
+</style>
+</head>
+<body>
+
+
+<div class="wrap" id="app">
+  <header>
+    <p class="brand">The Curious Minute · A/L Short Notes</p>
+    <p class="sub">Short notes for every A/L lesson video: sketches, memory hooks and exam answers. <span class="ta">ஒவ்வொரு உயர்தரப் பாடத்துக்குமான சுருக்கக் குறிப்புகள்.</span></p>
+    <a class="sub-btn" href="https://www.youtube.com/@CuriousMinuteHQ?sub_confirmation=1" target="_blank" rel="noopener">▶ Subscribe on YouTube for a new lesson every day</a>
+  </header>
+
+  <section id="list" aria-label="Notes list" class="viewer">
+    <div class="bar" role="group" aria-label="Language">
+      <button class="chip" id="lang-en" data-lang="en" aria-pressed="true">English</button>
+      <button class="chip" id="lang-ta" data-lang="ta" aria-pressed="false">தமிழ்</button>
+    </div>
+    <div class="bar" role="group" aria-label="Subject" id="subjects"></div>
+    <div id="groups"></div>
+  </section>
+
+  <section id="view" class="viewer" hidden>
+    <div class="vhead">
+      <button class="btn" id="back">← All notes</button>
+      <span class="code" id="vcode" style="font:700 13px var(--body);letter-spacing:.06em;color:var(--accent)"></span>
+    </div>
+    <p class="vtitle" id="vtitle"></p>
+    <a class="dl" id="dl" download>⬇ Download PDF</a>
+    <div class="tip" id="tip"></div>
+    <div class="pages" id="pages"></div>
+    <div class="nav"><button class="btn" id="prev">← Previous</button><button class="btn" id="next">Next →</button></div>
+  </section>
+
+  <footer>YouTube: @CuriousMinuteHQ · Facebook: The Curious Minute</footer>
+</div>
+
+<script>
+const SUBJ={P:{en:'Physics',ta:'பௌதிகவியல்'},C:{en:'Chemistry',ta:'இரசாயனவியல்'},B:{en:'Biology',ta:'உயிரியல்'},M:{en:'Combined Maths',ta:'இணைந்த கணிதம்'}};
+const UNITS={
+ P:[['01','Measurement','அளவீடு'],['02','Mechanics','பொறியியல்'],['03','Oscillations and Waves','அலைவுகளும் அலைகளும்'],['04','Thermal Physics','வெப்பப் பௌதிகவியல்'],['05','Gravitational Field','ஈர்ப்புப் புலம்'],['06','Electrostatic Field','நிலைமின் புலம்'],['07','Magnetic Field','காந்தப் புலம்'],['08','Current Electricity','ஓட்ட மின்னியல்'],['09','Electronics','இலத்திரனியல்'],['10','Mechanical Properties of Matter','சடப்பொருளின் பொறிமுறை இயல்புகள்'],['11','Matter and Radiation','சடப்பொருளும் கதிர்ப்பும்']],
+ C:[['01','Atomic Structure','அணுக் கட்டமைப்பு'],['02','Structure and Bonding','கட்டமைப்பும் பிணைப்பும்'],['03','Chemical Calculations','இரசாயனக் கணிப்புகள்'],['04','Gaseous State of Matter','சடப்பொருளின் வாயு நிலை'],['05','Energetics','சக்தியியல்'],['06','Chemistry of s, p and d Block Elements','s, p, d தொகுதி மூலகங்களின் இரசாயனம்'],['07','Basic Concepts of Organic Chemistry','சேதன இரசாயனத்தின் அடிப்படை எண்ணக்கருக்கள்'],['08','Hydrocarbons and Halohydrocarbons','ஐதரோகாபன்களும் அலோஐதரோகாபன்களும்'],['09','Oxygen-containing Organic Compounds','ஒட்சிசன் கொண்ட சேதனச் சேர்வைகள்'],['10','Nitrogen-containing Organic Compounds','நைதரசன் கொண்ட சேதனச் சேர்வைகள்'],['11','Chemical Kinetics','இரசாயன இயக்கவியல்'],['12','Equilibrium','சமநிலை'],['13','Electrochemistry','மின்னிரசாயனம்'],['14','Industrial Chemistry and Environmental Pollution','கைத்தொழில் இரசாயனமும் சூழல் மாசடைதலும்']],
+ B:[['01','Introduction to Biology','உயிரியல் அறிமுகம்'],['02','Chemical and Cellular Basis of Life','உயிரின் இரசாயன, கல அடிப்படை'],['03','Evolution and Diversity of Organisms','அங்கிகளின் கூர்ப்பும் பல்வகைமையும்'],['04','Plant Form and Function','தாவர வடிவமும் தொழிலும்'],['05','Animal Form and Function','விலங்கு வடிவமும் தொழிலும்'],['06','Genetics','பிறப்புரிமையியல்'],['07','Molecular Biology and Recombinant DNA Technology','மூலக்கூற்று உயிரியலும் மீளிணைந்த DNA தொழில்நுட்பமும்'],['08','Environmental Biology','சூழல் உயிரியல்'],['09','Microbiology','நுண்ணுயிரியல்'],['10','Applied Biology','பிரயோக உயிரியல்']],
+ M:[['B-1','Bridging: Algebra','இணைப்பு: அட்சரகணிதம்'],['B-2','Bridging: Geometry','இணைப்பு: கேத்திரகணிதம்'],['I-1','Real Numbers','மெய்யெண்கள்'],['I-2','Functions','சார்புகள்'],['I-8','Angular Measure','கோண அளவீடு'],['I-17','Cartesian Coordinates','தெக்காட்டின் ஆள்கூறுகள்'],['I-9','Trigonometric Functions','திரிகோணகணிதச் சார்புகள்'],['I-11','Sine Rule and Cosine Rule','சைன் விதியும் கோசைன் விதியும்'],['I-4','Polynomials','பல்லுறுப்பிகள்'],['I-10','Trigonometric Identities','திரிகோணகணித சர்வசமன்பாடுகள்'],['I-5','Partial Fractions','பகுதிப் பின்னங்கள்'],['I-6','Indices and Logarithms','சுட்டிகளும் மடக்கைகளும்'],['I-7','Inequalities','சமனிலிகள்'],['II-1','Vectors','காவிகள்'],['II-2','Forces on a Particle','துணிக்கை மீதான விசைகள்'],['I-3','Quadratic Functions','இருபடிச் சார்புகள்'],['I-12','Inverse Trigonometric Functions','நேர்மாறு திரிகோணகணிதச் சார்புகள்'],['I-13','Limits','எல்லைகள்'],['II-3','Motion in a Plane','தளத்தில் இயக்கம்'],['I-14','Differentiation','வகையிடல்'],['I-15','Applications of Derivatives','பெறுதிகளின் பிரயோகங்கள்'],['I-18','Straight Line','நேர்கோடு'],['I-16','Integration','தொகையிடல்'],['I-26','Equation of a Circle','வட்டத்தின் சமன்பாடு'],['I-27','Properties of Circles','வட்டங்களின் இயல்புகள்'],['I-24','Permutations and Combinations','வரிசைமாற்றங்களும் சேர்மானங்களும்'],['I-19','Mathematical Induction','கணிதத் தொகுத்தறிவு'],['I-20','Finite Series','முடிவுள்ள தொடர்கள்'],['I-21','Infinite Series','முடிவில் தொடர்கள்'],['II-4','Probability','நிகழ்தகவு'],['I-22','Binomial Expansion','ஈருறுப்பு விரிவு'],['I-23','Complex Numbers','சிக்கலெண்கள்'],['I-25','Matrices','தாயங்கள்'],['II-5','Statistics','புள்ளிவிபரவியல்']],
+};
+const NOTES=[
+ ['P001','01','What is Physics and the Scientific Method','பௌதிகவியல் அறிமுகமும் விஞ்ஞான முறையும்'],
+ ['P002','01','Physical Quantities and SI Units','பௌதிகக் கணியங்களும் SI அலகுகளும்'],
+ ['C001','01','Models of Atomic Structure','அணுக் கட்டமைப்பு மாதிரிகள்'],
+ ['C002','01','Isotopes and Relative Atomic Mass','சமதானிகளும் சார் அணுத்திணிவும்'],
+ ['B001','01','Introduction to Biology','உயிரியல் அறிமுகம்'],
+ ['B002','01','Nature and Organization of Life','உயிருலகின் இயல்பும் ஒழுங்கமைப்பும்'],
+ ['M001','B-1','Expanding Algebraic Expressions','அட்சரகணிதக் கோவைகளை விரித்தல்'],
+ ['M002','B-1','Factorising Algebraic Expressions','அட்சரகணிதக் கோவைகளைக் காரணிப்படுத்தல்'],
+ ['P003','01','Dimensions','பரிமாணங்கள்'],
+ ['C003','01','Electromagnetic Radiation','மின்காந்தக் கதிர்ப்பு'],
+ ['B003','02','Elements of Living Matter','உயிர்ச் சடப்பொருளின் மூலகங்கள்'],
+ ['M003','B-1','Algebraic Fractions','அட்சரகணிதப் பின்னங்கள்',1],
+  ['P004','01','Measuring Instruments (part 1)','அளவிடும் கருவிகள் (பகுதி 1)'],
+  ['C004','01','Evidence for Energy Levels','சக்தி மட்டங்களுக்கான சான்றுகள்'],
+  ['B004','02','Water and Life','நீரும் உயிரும்'],
+  ['M004','B-1','Solving Equations','சமன்பாடுகளைத் தீர்த்தல்',1],
+].map(([code,unit,en,ta,pages])=>({code,unit,en,ta,subj:code[0],pages:pages||2}));
+const TIP={en:'Tap "Download PDF" to save this note on your phone or computer. You can also press and hold a page to save it as a picture.',ta:'இக்குறிப்பைச் சேமிக்க "PDF பதிவிறக்கு" அழுத்துங்கள். பக்கத்தை நீண்ட நேரம் அழுத்தி படமாகவும் சேமிக்கலாம்.'};
+let lang='en',subj='all';
+try{const s=localStorage.getItem('cm-lang');if(s==='en'||s==='ta')lang=s}catch(e){}
+const $=id=>document.getElementById(id);
+const img=(n,p)=>`img/${n.code.toLowerCase()}-${lang}-${p}.jpg`;
+function renderList(){
+  document.body.classList.toggle('lang-ta',lang==='ta');
+  ['en','ta'].forEach(l=>$('lang-'+l).setAttribute('aria-pressed',l===lang));
+  const sb=$('subjects');sb.innerHTML='';
+  [['all',lang==='en'?'All subjects':'எல்லாப் பாடங்களும்'],...Object.keys(SUBJ).map(k=>[k,SUBJ[k][lang]])].forEach(([k,label])=>{
+    const b=document.createElement('button');b.className='chip';b.textContent=label;b.setAttribute('aria-pressed',k===subj);b.id='subj-'+k;
+    b.onclick=()=>{subj=k;renderList()};sb.appendChild(b)});
+  const g=$('groups');g.innerHTML='';
+  Object.keys(SUBJ).filter(k=>subj==='all'||subj===k).forEach(k=>{
+    const h=document.createElement('h2');h.className='subj';h.textContent=SUBJ[k][lang];g.appendChild(h);
+    const units=UNITS[k];let shownSoon=false;
+    units.forEach(([u,uen,uta])=>{
+      const list=NOTES.filter(n=>n.subj===k&&n.unit===u);
+      if(!list.length){ if(subj==='all'||shownSoon) return; shownSoon=false; }
+      const sec=document.createElement('div');sec.className='unit'+(list.length?'':' soon');
+      const lab=(k==='M'?u:(lang==='en'?'Unit ':'அலகு ')+u);
+      sec.innerHTML=`<p class="uhead"><span class="ucode"></span> <span class="uname"></span>${list.length?'':` <span class="badge">${lang==='en'?'coming soon':'விரைவில்'}</span>`}</p>`;
+      sec.querySelector('.ucode').textContent=lab;sec.querySelector('.uname').textContent=lang==='en'?uen:uta;
+      if(list.length){const grid=document.createElement('div');grid.className='grid';
+        list.forEach(n=>{
+          const c=document.createElement('button');c.className='card';
+          c.innerHTML=`<img src="${img(n,1)}" alt="" loading="lazy"><span style="min-width:0"><span class="code">${n.code}</span><br><span class="t"></span><br><span class="s">${n.pages} ${lang==='en'?'pages':'பக்கங்கள்'}</span></span>`;
+          c.querySelector('.t').textContent=n[lang];
+          c.onclick=()=>{location.hash=n.code.toLowerCase()+'-'+lang};
+          grid.appendChild(c)});
+        sec.appendChild(grid)}
+      g.appendChild(sec)});
+  });
+}
+function show(){
+  const m=/^#([pcbm]\d{3})-(en|ta)$/.exec(location.hash);
+  const n=m&&NOTES.find(x=>x.code.toLowerCase()===m[1]);
+  if(!n){$('view').hidden=true;$('list').hidden=false;renderList();return}
+  lang=m[2];document.body.classList.toggle('lang-ta',lang==='ta');
+  $('list').hidden=true;$('view').hidden=false;
+  $('vcode').textContent=n.code+' · '+SUBJ[n.subj][lang];
+  $('vtitle').textContent=n[lang];
+  $('tip').textContent=TIP[lang];
+  const d=$('dl');d.href=`pdf/${n.code}-short-note-${lang}.pdf`;d.setAttribute('download',`${n.code} ${n[lang]} - The Curious Minute.pdf`);d.textContent=lang==='en'?'⬇ Download PDF':'⬇ PDF பதிவிறக்கு';
+  $('back').textContent=lang==='en'?'← All notes':'← எல்லாக் குறிப்புகளும்';
+  const P=$('pages');P.innerHTML='';
+  for(let p=1;p<=n.pages;p++){const i=document.createElement('img');i.src=img(n,p);i.alt=`${n.code} page ${p}`;P.appendChild(i)}
+  const idx=NOTES.indexOf(n);
+  $('prev').hidden=idx===0;$('next').hidden=idx===NOTES.length-1;
+  $('prev').textContent=lang==='en'?'← Previous':'← முந்தையது';$('next').textContent=lang==='en'?'Next →':'அடுத்தது →';
+  $('prev').onclick=()=>{location.hash=NOTES[idx-1].code.toLowerCase()+'-'+lang};
+  $('next').onclick=()=>{location.hash=NOTES[idx+1].code.toLowerCase()+'-'+lang};
+  window.scrollTo(0,0);
+}
+['en','ta'].forEach(l=>$('lang-'+l).onclick=()=>{lang=l;try{localStorage.setItem('cm-lang',l)}catch(e){};renderList()});
+$('back').onclick=()=>{history.length>1&&location.hash?location.hash='':null;show()};
+window.addEventListener('hashchange',show);
+show();
+</script>
+
+</body>
+</html>
