@@ -60,6 +60,29 @@ footer{color:var(--muted);font-size:13px}
 .sub-btn{justify-self:start;background:#cc0000;color:#ffffff;text-decoration:none;font:700 15px var(--body);padding:10px 16px;border-radius:999px}
 .sub-btn:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
 @media (prefers-reduced-motion:no-preference){.card{transition:transform .15s}.card:hover{transform:translateY(-2px)}}
+
+.crumbs{display:flex;flex-wrap:wrap;gap:4px 6px;align-items:center;font-size:14px;color:var(--muted)}
+.crumbs button{border:0;background:none;color:var(--accent);font:600 14px var(--body);padding:4px 2px;cursor:pointer;text-decoration:underline;text-underline-offset:3px}
+.crumbs .here{color:var(--fg);font-weight:600}
+.lang-ta .crumbs{font-family:var(--ta)}
+.step{margin:0;font:700 20px var(--display);color:var(--fg)}
+.lang-ta .step{font-family:var(--ta);font-size:18px}
+.stepno{display:inline-block;background:var(--accent);color:#fff;border-radius:999px;font:700 13px var(--body);padding:2px 10px;margin-right:8px;vertical-align:middle}
+.tiles{display:grid;grid-template-columns:repeat(auto-fill,minmax(180px,1fr));gap:12px}
+.tile{display:grid;gap:4px;text-align:left;background:var(--card);border:1px solid var(--line);border-left:6px solid var(--accent);border-radius:12px;padding:16px;color:var(--fg);cursor:pointer;font:inherit}
+.tile .big{font:700 20px var(--body)}
+.lang-ta .tile .big{font-family:var(--ta);font-size:18px}
+.tile .s{font-size:13px;color:var(--muted)}
+.rows{display:grid;gap:8px;list-style:none;margin:0;padding:0}
+.row{width:100%;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;text-align:left;background:var(--card);border:1px solid var(--line);border-radius:10px;padding:12px 14px;color:var(--fg);cursor:pointer;font:inherit}
+.row .num{font:700 13px var(--body);color:var(--accent);min-width:44px}
+.row .t{font-weight:600;min-width:0}
+.lang-ta .row .t{font-family:var(--ta)}
+.row .cnt{font-size:13px;color:var(--muted);white-space:nowrap}
+.row:disabled{cursor:default;opacity:.55;background:transparent}
+.row:not(:disabled)::after{content:none}
+.tile:focus-visible,.row:focus-visible,.crumbs button:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+@media (prefers-reduced-motion:no-preference){.tile,.row:not(:disabled){transition:transform .15s}.tile:hover,.row:not(:disabled):hover{transform:translateY(-2px)}}
 </style>
 </head>
 <body>
@@ -72,18 +95,20 @@ footer{color:var(--muted);font-size:13px}
     <a class="sub-btn" href="https://www.youtube.com/@CuriousMinuteHQ?sub_confirmation=1" target="_blank" rel="noopener">▶ Subscribe on YouTube for a new lesson every day</a>
   </header>
 
-  <section id="list" aria-label="Notes list" class="viewer">
+  <section id="list" aria-label="Notes" class="viewer">
     <div class="bar" role="group" aria-label="Language">
       <button class="chip" id="lang-en" data-lang="en" aria-pressed="true">English</button>
       <button class="chip" id="lang-ta" data-lang="ta" aria-pressed="false">தமிழ்</button>
     </div>
-    <div class="bar" role="group" aria-label="Subject" id="subjects"></div>
-    <div id="groups"></div>
+    <nav class="crumbs" id="crumbs" aria-label="Where you are"></nav>
+    <p class="step" id="step"></p>
+    <div id="choices"></div>
   </section>
 
   <section id="view" class="viewer" hidden>
+    <nav class="crumbs" id="vcrumbs" aria-label="Where you are"></nav>
     <div class="vhead">
-      <button class="btn" id="back">← All notes</button>
+      <button class="btn" id="back">← Back</button>
       <span class="code" id="vcode" style="font:700 13px var(--body);letter-spacing:.06em;color:var(--accent)"></span>
     </div>
     <p class="vtitle" id="vtitle"></p>
@@ -123,61 +148,88 @@ const NOTES=[
   ['M004','B-1','Solving Equations','சமன்பாடுகளைத் தீர்த்தல்',1],
 ].map(([code,unit,en,ta,pages])=>({code,unit,en,ta,subj:code[0],pages:pages||2}));
 const TIP={en:'Tap "Download PDF" to save this note on your phone or computer. You can also press and hold a page to save it as a picture.',ta:'இக்குறிப்பைச் சேமிக்க "PDF பதிவிறக்கு" அழுத்துங்கள். பக்கத்தை நீண்ட நேரம் அழுத்தி படமாகவும் சேமிக்கலாம்.'};
-let lang='en',subj='all';
+let lang='en';
 try{const s=localStorage.getItem('cm-lang');if(s==='en'||s==='ta')lang=s}catch(e){}
 const $=id=>document.getElementById(id);
 const img=(n,p)=>`img/${n.code.toLowerCase()}-${lang}-${p}.jpg`;
-function renderList(){
+const T={en:{home:'All subjects',s1:'Choose a subject',s2:'Choose a unit',s3:'Choose a lesson',unit:'Unit',notes:'notes',note:'note',soon:'coming soon',lesson:'Lesson',pages:'pages',back:'← Back',prev:'← Previous lesson',next:'Next lesson →',dl:'⬇ Download PDF'},
+ ta:{home:'எல்லாப் பாடங்களும்',s1:'பாடத்தைத் தெரிவுசெய்க',s2:'அலகைத் தெரிவுசெய்க',s3:'பாடப்பகுதியைத் தெரிவுசெய்க',unit:'அலகு',notes:'குறிப்புகள்',note:'குறிப்பு',soon:'விரைவில்',lesson:'பாடம்',pages:'பக்கங்கள்',back:'← பின்செல்',prev:'← முந்தைய பாடம்',next:'அடுத்த பாடம் →',dl:'⬇ PDF பதிவிறக்கு'}};
+const t=k=>T[lang][k];
+const uOrder=(k,u)=>UNITS[k].findIndex(x=>x[0]===u);
+// notes of one subject in syllabus order: unit order, then lesson code
+const subjNotes=k=>NOTES.filter(n=>n.subj===k).sort((a,b)=>uOrder(k,a.unit)-uOrder(k,b.unit)||a.code.localeCompare(b.code));
+const unitNotes=(k,u)=>subjNotes(k).filter(n=>n.unit===u);
+const uLabel=(k,u)=>k==='M'?u:t('unit')+' '+u;
+const uName=(k,u)=>{const x=UNITS[k].find(x=>x[0]===u);return lang==='en'?x[1]:x[2]};
+const cnt=n=>n+' '+(n===1?t('note'):t('notes'));
+const go=h=>{location.hash=h};
+function crumbs(el,parts){el.innerHTML='';parts.forEach(([label,hash],i)=>{
+  if(i)el.append(' › ');
+  if(hash===null){const s=document.createElement('span');s.className='here';s.textContent=label;el.appendChild(s)}
+  else{const b=document.createElement('button');b.textContent=label;b.onclick=()=>go(hash);el.appendChild(b)}})}
+function stepTitle(no,text){$('step').innerHTML=`<span class="stepno">${no}</span><span></span>`;$('step').lastChild.textContent=text}
+function renderList(k,u){
   document.body.classList.toggle('lang-ta',lang==='ta');
   ['en','ta'].forEach(l=>$('lang-'+l).setAttribute('aria-pressed',l===lang));
-  const sb=$('subjects');sb.innerHTML='';
-  [['all',lang==='en'?'All subjects':'எல்லாப் பாடங்களும்'],...Object.keys(SUBJ).map(k=>[k,SUBJ[k][lang]])].forEach(([k,label])=>{
-    const b=document.createElement('button');b.className='chip';b.textContent=label;b.setAttribute('aria-pressed',k===subj);b.id='subj-'+k;
-    b.onclick=()=>{subj=k;renderList()};sb.appendChild(b)});
-  const g=$('groups');g.innerHTML='';
-  Object.keys(SUBJ).filter(k=>subj==='all'||subj===k).forEach(k=>{
-    const h=document.createElement('h2');h.className='subj';h.textContent=SUBJ[k][lang];g.appendChild(h);
-    const units=UNITS[k];let shownSoon=false;
-    units.forEach(([u,uen,uta])=>{
-      const list=NOTES.filter(n=>n.subj===k&&n.unit===u);
-      if(!list.length){ if(subj==='all'||shownSoon) return; shownSoon=false; }
-      const sec=document.createElement('div');sec.className='unit'+(list.length?'':' soon');
-      const lab=(k==='M'?u:(lang==='en'?'Unit ':'அலகு ')+u);
-      sec.innerHTML=`<p class="uhead"><span class="ucode"></span> <span class="uname"></span>${list.length?'':` <span class="badge">${lang==='en'?'coming soon':'விரைவில்'}</span>`}</p>`;
-      sec.querySelector('.ucode').textContent=lab;sec.querySelector('.uname').textContent=lang==='en'?uen:uta;
-      if(list.length){const grid=document.createElement('div');grid.className='grid';
-        list.forEach(n=>{
-          const c=document.createElement('button');c.className='card';
-          c.innerHTML=`<img src="${img(n,1)}" alt="" loading="lazy"><span style="min-width:0"><span class="code">${n.code}</span><br><span class="t"></span><br><span class="s">${n.pages} ${lang==='en'?'pages':'பக்கங்கள்'}</span></span>`;
-          c.querySelector('.t').textContent=n[lang];
-          c.onclick=()=>{location.hash=n.code.toLowerCase()+'-'+lang};
-          grid.appendChild(c)});
-        sec.appendChild(grid)}
-      g.appendChild(sec)});
-  });
+  const C=$('choices');C.innerHTML='';
+  if(!k){ // step 1: subjects
+    crumbs($('crumbs'),[[t('home'),null]]);stepTitle(1,t('s1'));
+    const w=document.createElement('div');w.className='tiles';
+    Object.keys(SUBJ).forEach(s=>{const b=document.createElement('button');b.className='tile';
+      b.innerHTML='<span class="big"></span><span class="s"></span>';
+      b.querySelector('.big').textContent=SUBJ[s][lang];b.querySelector('.s').textContent=cnt(subjNotes(s).length);
+      b.onclick=()=>go(s.toLowerCase());w.appendChild(b)});
+    C.appendChild(w);return}
+  if(!u){ // step 2: units in syllabus order
+    crumbs($('crumbs'),[[t('home'),''],[SUBJ[k][lang],null]]);stepTitle(2,t('s2'));
+    const ul=document.createElement('ul');ul.className='rows';
+    UNITS[k].forEach(([code])=>{const n=unitNotes(k,code).length;const li=document.createElement('li');
+      const b=document.createElement('button');b.className='row';b.disabled=!n;
+      b.innerHTML='<span class="num"></span><span class="t"></span><span class="cnt"></span>';
+      b.querySelector('.num').textContent=uLabel(k,code);b.querySelector('.t').textContent=uName(k,code);
+      b.querySelector('.cnt').textContent=n?cnt(n):t('soon');
+      b.onclick=()=>go(k.toLowerCase()+'/'+code.toLowerCase());li.appendChild(b);ul.appendChild(li)});
+    C.appendChild(ul);return}
+  // step 3: lessons in order
+  crumbs($('crumbs'),[[t('home'),''],[SUBJ[k][lang],k.toLowerCase()],[uLabel(k,u)+' · '+uName(k,u),null]]);stepTitle(3,t('s3'));
+  const ul=document.createElement('ul');ul.className='rows';
+  unitNotes(k,u).forEach((n,i)=>{const li=document.createElement('li');const b=document.createElement('button');b.className='row';
+    b.innerHTML='<span class="num"></span><span class="t"></span><span class="cnt"></span>';
+    b.querySelector('.num').textContent=n.code;b.querySelector('.t').textContent=n[lang];
+    b.querySelector('.cnt').textContent=n.pages+' '+t('pages');
+    b.onclick=()=>go(n.code.toLowerCase()+'-'+lang);li.appendChild(b);ul.appendChild(li)});
+  C.appendChild(ul);
 }
+function findUnit(k,u){return UNITS[k]&&UNITS[k].find(x=>x[0].toLowerCase()===u)}
 function show(){
-  const m=/^#([pcbm]\d{3})-(en|ta)$/.exec(location.hash);
+  const h=decodeURIComponent(location.hash.slice(1));
+  const m=/^([pcbm]\d{3})-(en|ta)$/.exec(h);
   const n=m&&NOTES.find(x=>x.code.toLowerCase()===m[1]);
-  if(!n){$('view').hidden=true;$('list').hidden=false;renderList();return}
-  lang=m[2];document.body.classList.toggle('lang-ta',lang==='ta');
+  if(!n){
+    $('view').hidden=true;$('list').hidden=false;
+    const lm=/^([pcbm])(?:\/(.+))?$/.exec(h);let k=null,u=null;
+    if(lm){k=lm[1].toUpperCase();if(lm[2]){const x=findUnit(k,lm[2]);if(x&&unitNotes(k,x[0]).length)u=x[0]}}
+    renderList(k,u);window.scrollTo(0,0);return}
+  lang=m[2];try{localStorage.setItem('cm-lang',lang)}catch(e){}
+  document.body.classList.toggle('lang-ta',lang==='ta');
   $('list').hidden=true;$('view').hidden=false;
-  $('vcode').textContent=n.code+' · '+SUBJ[n.subj][lang];
+  const k=n.subj,uh=k.toLowerCase()+'/'+n.unit.toLowerCase();
+  crumbs($('vcrumbs'),[[t('home'),''],[SUBJ[k][lang],k.toLowerCase()],[uLabel(k,n.unit),uh],[n.code,null]]);
+  $('vcode').textContent=n.code+' · '+SUBJ[k][lang]+' · '+uLabel(k,n.unit);
   $('vtitle').textContent=n[lang];
   $('tip').textContent=TIP[lang];
-  const d=$('dl');d.href=`pdf/${n.code}-short-note-${lang}.pdf`;d.setAttribute('download',`${n.code} ${n[lang]} - The Curious Minute.pdf`);d.textContent=lang==='en'?'⬇ Download PDF':'⬇ PDF பதிவிறக்கு';
-  $('back').textContent=lang==='en'?'← All notes':'← எல்லாக் குறிப்புகளும்';
+  const d=$('dl');d.href=`pdf/${n.code}-short-note-${lang}.pdf`;d.setAttribute('download',`${n.code} ${n[lang]} - The Curious Minute.pdf`);d.textContent=t('dl');
+  $('back').textContent=t('back');$('back').onclick=()=>go(uh);
   const P=$('pages');P.innerHTML='';
   for(let p=1;p<=n.pages;p++){const i=document.createElement('img');i.src=img(n,p);i.alt=`${n.code} page ${p}`;P.appendChild(i)}
-  const idx=NOTES.indexOf(n);
-  $('prev').hidden=idx===0;$('next').hidden=idx===NOTES.length-1;
-  $('prev').textContent=lang==='en'?'← Previous':'← முந்தையது';$('next').textContent=lang==='en'?'Next →':'அடுத்தது →';
-  $('prev').onclick=()=>{location.hash=NOTES[idx-1].code.toLowerCase()+'-'+lang};
-  $('next').onclick=()=>{location.hash=NOTES[idx+1].code.toLowerCase()+'-'+lang};
+  const list=subjNotes(k),idx=list.indexOf(n);
+  $('prev').hidden=idx===0;$('next').hidden=idx===list.length-1;
+  $('prev').textContent=t('prev');$('next').textContent=t('next');
+  $('prev').onclick=()=>go(list[idx-1].code.toLowerCase()+'-'+lang);
+  $('next').onclick=()=>go(list[idx+1].code.toLowerCase()+'-'+lang);
   window.scrollTo(0,0);
 }
-['en','ta'].forEach(l=>$('lang-'+l).onclick=()=>{lang=l;try{localStorage.setItem('cm-lang',l)}catch(e){};renderList()});
-$('back').onclick=()=>{history.length>1&&location.hash?location.hash='':null;show()};
+['en','ta'].forEach(l=>$('lang-'+l).onclick=()=>{lang=l;try{localStorage.setItem('cm-lang',l)}catch(e){};show()});
 window.addEventListener('hashchange',show);
 show();
 </script>
