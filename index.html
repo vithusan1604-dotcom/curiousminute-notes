@@ -146,18 +146,18 @@ const NOTES=[
   ['C004','01','Evidence for Energy Levels','சக்தி மட்டங்களுக்கான சான்றுகள்'],
   ['B004','02','Water and Life','நீரும் உயிரும்'],
   ['M004','B-1','Solving Equations','சமன்பாடுகளைத் தீர்த்தல்',1],
-  ['P005','01','Measuring Instruments (part 2)','அளவிடும் கருவிகள் (பகுதி 2)'],
-  ['C005','01','Quantum Numbers and Orbital Shapes','சக்திச்சொட்டு எண்களும் ஒபிற்றல் வடிவங்களும்',1],
-  ['B005','02','Carbohydrates, Lipids and Proteins','காபோவைதரேற்றுகள், இலிப்பிட்டுகள், புரதங்கள்'],
-  ['M005','B-1','Indices and Logarithms','சுட்டிகளும் மடக்கைகளும்'],
+  ['P005','01','Vernier Calipers','வேணியர் இடுக்கிமானி',1],
+  ['C005','01','The Four Quantum Numbers','நான்கு சக்திச்சொட்டு எண்கள்',1],
+  ['B005','02','Carbohydrates','காபோவைதரேற்றுகள்',1],
+  ['M005','B-1','Rules of Indices','சுட்டி விதிகள்',1],
 ].map(([code,unit,en,ta,pages])=>({code,unit,en,ta,subj:code[0],pages:pages||2}));
 const TIP={en:'Tap "Download PDF" to save this note on your phone or computer. You can also press and hold a page to save it as a picture.',ta:'இக்குறிப்பைச் சேமிக்க "PDF பதிவிறக்கு" அழுத்துங்கள். பக்கத்தை நீண்ட நேரம் அழுத்தி படமாகவும் சேமிக்கலாம்.'};
 let lang='en';
 try{const s=localStorage.getItem('cm-lang');if(s==='en'||s==='ta')lang=s}catch(e){}
 const $=id=>document.getElementById(id);
 const img=(n,p)=>`img/${n.code.toLowerCase()}-${lang}-${p}.jpg`;
-const T={en:{home:'All subjects',s1:'Choose a subject',s2:'Choose a unit',s3:'Choose a lesson',unit:'Unit',notes:'notes',note:'note',soon:'coming soon',lesson:'Lesson',pages:'pages',back:'← Back',prev:'← Previous lesson',next:'Next lesson →',dl:'⬇ Download PDF'},
- ta:{home:'எல்லாப் பாடங்களும்',s1:'பாடத்தைத் தெரிவுசெய்க',s2:'அலகைத் தெரிவுசெய்க',s3:'பாடப்பகுதியைத் தெரிவுசெய்க',unit:'அலகு',notes:'குறிப்புகள்',note:'குறிப்பு',soon:'விரைவில்',lesson:'பாடம்',pages:'பக்கங்கள்',back:'← பின்செல்',prev:'← முந்தைய பாடம்',next:'அடுத்த பாடம் →',dl:'⬇ PDF பதிவிறக்கு'}};
+const T={en:{home:'All subjects',s1:'Choose a subject',s2:'Choose a unit',s3:'Choose a lesson',unit:'Unit',notes:'notes',note:'note',soon:'coming soon',lesson:'Lesson',page:'page',pages:'pages',back:'← Back',prev:'← Previous lesson',next:'Next lesson →',dl:'⬇ Download PDF'},
+ ta:{home:'எல்லாப் பாடங்களும்',s1:'பாடத்தைத் தெரிவுசெய்க',s2:'அலகைத் தெரிவுசெய்க',s3:'பாடப்பகுதியைத் தெரிவுசெய்க',unit:'அலகு',notes:'குறிப்புகள்',note:'குறிப்பு',soon:'விரைவில்',lesson:'பாடம்',page:'பக்கம்',pages:'பக்கங்கள்',back:'← பின்செல்',prev:'← முந்தைய பாடம்',next:'அடுத்த பாடம் →',dl:'⬇ PDF பதிவிறக்கு'}};
 const t=k=>T[lang][k];
 const uOrder=(k,u)=>UNITS[k].findIndex(x=>x[0]===u);
 // notes of one subject in syllabus order: unit order, then lesson code
@@ -200,7 +200,7 @@ function renderList(k,u){
   unitNotes(k,u).forEach((n,i)=>{const li=document.createElement('li');const b=document.createElement('button');b.className='row';
     b.innerHTML='<span class="num"></span><span class="t"></span><span class="cnt"></span>';
     b.querySelector('.num').textContent=n.code;b.querySelector('.t').textContent=n[lang];
-    b.querySelector('.cnt').textContent=n.pages+' '+t('pages');
+    b.querySelector('.cnt').textContent=n.pages+' '+t(n.pages==1?'page':'pages');
     b.onclick=()=>go(n.code.toLowerCase()+'-'+lang);li.appendChild(b);ul.appendChild(li)});
   C.appendChild(ul);
 }
