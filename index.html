@@ -92,7 +92,7 @@ footer{color:var(--muted);font-size:13px}
   <header>
     <p class="brand">The Curious Minute · A/L Short Notes</p>
     <p class="sub">Short notes for every A/L lesson video: sketches, memory hooks and exam answers. <span class="ta">ஒவ்வொரு உயர்தரப் பாடத்துக்குமான சுருக்கக் குறிப்புகள்.</span></p>
-    <a class="sub-btn" href="https://www.youtube.com/@CuriousMinuteHQ?sub_confirmation=1" target="_blank" rel="noopener">▶ Subscribe on YouTube for a new lesson every day</a>
+    <a class="sub-btn" href="https://www.youtube.com/@CuriousMinuteHQ?sub_confirmation=1" target="_blank" rel="noopener">▶ Subscribe on YouTube for free A/L lessons</a>
   </header>
 
   <section id="list" aria-label="Notes" class="viewer">
@@ -146,6 +146,10 @@ const NOTES=[
   ['C004','01','Evidence for Energy Levels','சக்தி மட்டங்களுக்கான சான்றுகள்'],
   ['B004','02','Water and Life','நீரும் உயிரும்'],
   ['M004','B-1','Solving Equations','சமன்பாடுகளைத் தீர்த்தல்',1],
+  ['P005','01','Measuring Instruments (part 2)','அளவிடும் கருவிகள் (பகுதி 2)'],
+  ['C005','01','Quantum Numbers and Orbital Shapes','சக்திச்சொட்டு எண்களும் ஒபிற்றல் வடிவங்களும்',1],
+  ['B005','02','Carbohydrates, Lipids and Proteins','காபோவைதரேற்றுகள், இலிப்பிட்டுகள், புரதங்கள்'],
+  ['M005','B-1','Indices and Logarithms','சுட்டிகளும் மடக்கைகளும்'],
 ].map(([code,unit,en,ta,pages])=>({code,unit,en,ta,subj:code[0],pages:pages||2}));
 const TIP={en:'Tap "Download PDF" to save this note on your phone or computer. You can also press and hold a page to save it as a picture.',ta:'இக்குறிப்பைச் சேமிக்க "PDF பதிவிறக்கு" அழுத்துங்கள். பக்கத்தை நீண்ட நேரம் அழுத்தி படமாகவும் சேமிக்கலாம்.'};
 let lang='en';
